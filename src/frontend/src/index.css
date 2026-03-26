@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ───────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/assets/fonts/CrimsonPro.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Design Tokens ───────────────────────────────────────── */
+@layer base {
+  :root {
+    /* Warm cream background */
+    --background: 0.97 0.012 75;
+    --foreground: 0.22 0.04 45;
+
+    /* Cards — slightly warmer cream */
+    --card: 0.95 0.018 72;
+    --card-foreground: 0.22 0.04 45;
+
+    /* Popover */
+    --popover: 0.97 0.012 75;
+    --popover-foreground: 0.22 0.04 45;
+
+    /* Primary — dusty rose */
+    --primary: 0.62 0.11 18;
+    --primary-foreground: 0.97 0.01 75;
+
+    /* Secondary — muted sage */
+    --secondary: 0.88 0.04 145;
+    --secondary-foreground: 0.3 0.06 145;
+
+    /* Muted — soft lavender-blush */
+    --muted: 0.92 0.025 320;
+    --muted-foreground: 0.5 0.04 45;
+
+    /* Accent — warm gold */
+    --accent: 0.8 0.1 72;
+    --accent-foreground: 0.2 0.04 45;
+
+    /* Destructive */
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.97 0.01 75;
+
+    /* Borders */
+    --border: 0.88 0.025 72;
+    --input: 0.88 0.025 72;
+    --ring: 0.62 0.11 18;
+
+    --radius: 1rem;
+
+    /* Charts */
+    --chart-1: 0.62 0.11 18;
+    --chart-2: 0.72 0.09 145;
+    --chart-3: 0.8 0.1 72;
+    --chart-4: 0.68 0.08 300;
+    --chart-5: 0.55 0.1 250;
+
+    /* Sidebar */
+    --sidebar: 0.95 0.018 72;
+    --sidebar-foreground: 0.22 0.04 45;
+    --sidebar-primary: 0.62 0.11 18;
+    --sidebar-primary-foreground: 0.97 0.01 75;
+    --sidebar-accent: 0.88 0.04 145;
+    --sidebar-accent-foreground: 0.3 0.06 145;
+    --sidebar-border: 0.88 0.025 72;
+    --sidebar-ring: 0.62 0.11 18;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+/* ── Custom utilities ────────────────────────────────────── */
+@layer utilities {
+  .section-padding {
+    @apply px-6 py-24 md:py-32;
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .gradient-bg {
+    background: radial-gradient(
+        ellipse 120% 80% at 50% -10%,
+        oklch(0.85 0.06 20 / 0.35) 0%,
+        oklch(0.97 0.012 75) 60%
+      ),
+      radial-gradient(
+        ellipse 80% 60% at 80% 100%,
+        oklch(0.88 0.04 145 / 0.25) 0%,
+        transparent 60%
+      );
+  }
+
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: oklch(0.62 0.11 18 / 0.3);
+  }
+}
